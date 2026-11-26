@@ -2,6 +2,9 @@
 
 Agenda de contatos desenvolvida em Laravel, com autenticação, organização de contatos pessoais e profissionais, exportação em PDF e administração de usuários.
 
+- **Aluno:** Ruan Pablo Ribeiro Machado
+- **Número:** 41
+
 ## Funcionalidades
 
 - Cadastro, login, logout e gerenciamento do perfil.
@@ -23,32 +26,7 @@ Novos usuários começam inativos. O administrador deve liberar o acesso em **Ge
 - DomPDF para geração de PDFs.
 - PHPUnit para testes e Laravel Pint para formatação de código.
 
-## Como abrir neste computador
-
-A instalação já está preparada em:
-
-```text
-C:\xampp\htdocs\proagenda-main\proagenda-main
-```
-
-1. Abra a pasta `C:\xampp\htdocs\proagenda-main` no Explorador de Arquivos.
-2. Dê dois cliques em **iniciar-proagenda.cmd**.
-3. O navegador padrão abrirá o [AgendaPro](http://127.0.0.1:8000).
-
-O iniciador mantém o servidor em segundo plano. Depois de reiniciar o computador, execute o arquivo novamente. Apache e MySQL do XAMPP não são necessários para esta configuração com SQLite.
-
-Os arquivos `iniciar-proagenda.cmd` e `iniciar-proagenda.ps1` estão na pasta acima da aplicação e foram preparados para esta instalação. Eles dependem do PHP separado instalado em `%LOCALAPPDATA%\ProAgenda\runtime`; não instalam as dependências automaticamente.
-
-### Conta administrativa inicial
-
-| Campo | Valor |
-| --- | --- |
-| E-mail | `admin@admin.com` |
-| Senha | `admin123` |
-
-A conta é criada pelo `AdminSeeder`. Essas são credenciais de desenvolvimento local; altere a senha antes de disponibilizar o sistema para outras pessoas. Executar o seeder novamente redefine os dados e a senha dessa conta.
-
-## Requisitos para uma nova instalação
+## Requisitos
 
 - PHP **8.4.1 ou superior**, compatível com o `composer.lock` atual. O PHP 8.2 do XAMPP não atende às dependências.
 - Composer 2.
@@ -64,26 +42,15 @@ node --version
 npm.cmd --version
 ```
 
-Neste computador, para usar o PHP separado em uma sessão do PowerShell:
-
-```powershell
-$projectPhpDir = (Get-Content "$env:LOCALAPPDATA\ProAgenda\runtime\php-path.txt" -Raw).Trim()
-$env:Path = "$projectPhpDir;$env:Path"
-php -v
-```
-
-Essa alteração do `PATH` vale somente para o terminal atual.
-
-## Instalação manual no Windows
-
-Os passos abaixo são para uma **nova instalação**. A cópia já configurada neste computador pode ser aberta diretamente pelo iniciador.
+## Como rodar (Windows PowerShell)
 
 ### 1. Entre na pasta da aplicação e crie o ambiente
 
-Execute os comandos na pasta que contém o arquivo `artisan`:
+Clone o repositório e execute os comandos na pasta que contém o arquivo `artisan`:
 
 ```powershell
-Set-Location 'C:\xampp\htdocs\proagenda-main\proagenda-main'
+git clone https://github.com/Patodevv/agendaprolaravel.git
+Set-Location agendaprolaravel
 if (-not (Test-Path '.env')) {
     Copy-Item '.env.example' '.env'
 }
@@ -138,6 +105,17 @@ php artisan serve --host=127.0.0.1 --port=8000 --no-interaction
 
 Acesse o [sistema no navegador](http://127.0.0.1:8000). Nesse modo, mantenha o terminal aberto e use **Ctrl+C** para parar o servidor.
 
+Apache e MySQL do XAMPP não são necessários quando o banco está configurado como SQLite.
+
+### Conta administrativa inicial
+
+| Campo | Valor |
+| --- | --- |
+| E-mail | `admin@admin.com` |
+| Senha | `admin123` |
+
+A conta é criada pelo `AdminSeeder`. Essas são credenciais de desenvolvimento local; altere a senha antes de disponibilizar o sistema para outras pessoas. Executar o seeder novamente redefine os dados e a senha dessa conta.
+
 Para trabalhar no CSS ou JavaScript com atualização automática, mantenha o servidor PHP ativo e execute em outro terminal, na mesma pasta:
 
 ```powershell
@@ -145,6 +123,20 @@ npm.cmd run dev
 ```
 
 Ao encerrar o Vite, execute `npm.cmd run build` para gerar os arquivos atualizados.
+
+### Atalho preparado neste computador
+
+Esta instalação também pode ser aberta com dois cliques em `C:\xampp\htdocs\proagenda-main\iniciar-proagenda.cmd`. Esse arquivo inicia o servidor em segundo plano e abre o navegador padrão. Ele está fora do repositório e funciona apenas neste computador, com o PHP separado instalado em `%LOCALAPPDATA%\ProAgenda\runtime`.
+
+Para usar esse PHP em um terminal PowerShell local:
+
+```powershell
+$projectPhpDir = (Get-Content "$env:LOCALAPPDATA\ProAgenda\runtime\php-path.txt" -Raw).Trim()
+$env:Path = "$projectPhpDir;$env:Path"
+php -v
+```
+
+Essa alteração do `PATH` vale somente para o terminal atual.
 
 ## Testes e verificações
 
@@ -158,7 +150,7 @@ composer audit
 
 Os testes usam SQLite em memória, conforme `phpunit.xml`.
 
-Na última verificação, em **26/11/2026**, 20 testes passaram e 5 falharam em `ProfileTest`. Essas falhas já existiam: a fábrica cria usuários inativos, e o middleware redireciona as solicitações de perfil para o login. A auditoria de dependências registrou 14 alertas em 6 pacotes, pendentes de atualização.
+Na última verificação, em **26/11/2026**, os 25 testes passaram. A auditoria de dependências registrou 14 alertas em 6 pacotes, pendentes de atualização.
 
 Login administrativo, dashboard, criação, edição, busca e exclusão de contatos, exportação PDF e arquivos de CSS/JavaScript foram validados no ambiente local.
 
@@ -166,8 +158,8 @@ Login administrativo, dashboard, criação, edição, busca e exclusão de conta
 
 | Situação | O que conferir |
 | --- | --- |
-| O navegador não abre o sistema | Execute `iniciar-proagenda.cmd` ou inicie o servidor manualmente. |
-| Erro de versão do PHP | Use o PHP separado; confira `php -v` e `composer check-platform-reqs`. |
+| O navegador não abre o sistema | Inicie o servidor com `php artisan serve --host=127.0.0.1 --port=8000 --no-interaction` e confira a saída do terminal. |
+| Erro de versão do PHP | Selecione PHP 8.4.1 ou superior; confira `php -v` e `composer check-platform-reqs`. |
 | Porta 8000 ocupada | Identifique o programa que está usando a porta. No modo manual, é possível escolher outra porta com `--port` e ajustar `APP_URL`. |
 | Erro de chave da aplicação | Em uma instalação nova, execute `php artisan key:generate --no-interaction`. |
 | Erro de banco ou tabela ausente | Confira `DB_CONNECTION`, o arquivo SQLite e execute as migrations pendentes com `php artisan migrate --no-interaction`. |
@@ -176,6 +168,6 @@ Login administrativo, dashboard, criação, edição, busca e exclusão de conta
 | Conta inativa | Entre como administrador e ative o usuário em **Gestão de Usuários**. |
 | E-mail de recuperação não chega | `MAIL_MAILER=log` grava as mensagens no log; envio real exige configurar um serviço de e-mail. |
 
-Os logs ficam em `storage/logs/laravel.log`. O iniciador local também grava `storage/logs/servidor-local.log` e `storage/logs/servidor-local-erros.log`.
+Os logs ficam em `storage/logs/laravel.log`. O iniciador preparado neste computador também grava `storage/logs/servidor-local.log` e `storage/logs/servidor-local-erros.log`.
 
 Para copiar os dados locais, preserve `database/database.sqlite`, `storage/app/public` e o `.env` com a chave da aplicação. Faça a cópia com o servidor parado. Não publique esses arquivos com dados pessoais ou credenciais.
